@@ -82,24 +82,163 @@
       </div>
     </section>
 
-    <!-- 02 / INTERACTIVE ANATOMY INSTRUMENT & PIPELINE -->
+    <!-- 02 / INTERACTIVE ROUTER SIMULATOR & TURN PIPELINE -->
     <section aria-labelledby="s02">
       <div class="sec-head">
         <span class="sec-num">02 /</span>
-        <h2 id="s02">Interactive cost gauge (Anatomy) and deterministic turn pipeline</h2>
+        <h2 id="s02">Interactive prompt router: watch keyword scoring and safety merge live</h2>
       </div>
 
-      <figure class="instrument-frame" style="margin:0 0 20px;">
-        <div class="instrument-bar">
-          <span>ANATOMY FIG 01 · MEASURED COST-TIER DIAL GAUGE (INTERACTIVE)</span>
-          <a href="../figures/anatomy-router-gauge.html">Open standalone ↗</a>
+      <div class="figure">
+        <div class="figure-bar">
+          <span>FIG 01 · TURN EXECUTION FLOW (PURE FUNCTIONAL CORE + THIN OMP SHELL)</span>
+          <span>0 LLM CALLS · FAIL-OPEN</span>
         </div>
-        <iframe
-          class="instrument-embed anatomy"
-          src="../figures/anatomy-router-gauge.html"
-          title="Interactive Anatomy isometric dial gauge measuring Profile Router spend tiers"
-          loading="lazy"></iframe>
-      </figure>
+        <div class="figure-body">
+          <svg viewBox="0 0 920 245" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="Prompt enters before_agent_start, is scored against bundles.json with zero LLM calls, merged with union for tools and intersection for disabled agents, then applied to model, rules, and toolset.">
+            <rect x="10" y="20" width="180" height="72" fill="#FFFFFF" stroke="#111214" stroke-width="1.5" />
+            <text x="22" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#C93B10" font-weight="600">01 · HOOK</text>
+            <text x="22" y="60" font-family="Inter, sans-serif" font-size="13" fill="#111214" font-weight="600">Prompt Intake</text>
+            <text x="22" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4E57">before_agent_start</text>
+
+            <line x1="190" y1="56" x2="232" y2="56" stroke="#111214" stroke-width="1.5" />
+            <polygon points="232,52 240,56 232,60" fill="#111214" />
+
+            <rect x="240" y="20" width="200" height="72" fill="#FFFFFF" stroke="#111214" stroke-width="1.5" />
+            <text x="252" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#C93B10" font-weight="600">02 · SCORE (0 TOKENS)</text>
+            <text x="252" y="60" font-family="Inter, sans-serif" font-size="13" fill="#111214" font-weight="600">Keyword Classifier</text>
+            <text x="252" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4E57">verb/kw=1 · scope=2 · excl=∞</text>
+
+            <line x1="440" y1="56" x2="482" y2="56" stroke="#111214" stroke-width="1.5" />
+            <polygon points="482,52 490,56 482,60" fill="#111214" />
+
+            <rect x="490" y="20" width="200" height="72" fill="#FFFFFF" stroke="#111214" stroke-width="1.5" />
+            <text x="502" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#C93B10" font-weight="600">03 · SAFETY MERGE</text>
+            <text x="502" y="60" font-family="Inter, sans-serif" font-size="13" fill="#111214" font-weight="600">Profile Combiner</text>
+            <text x="502" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4E57">rules/tools: ∪ · blocked: ∩</text>
+
+            <line x1="690" y1="56" x2="732" y2="56" stroke="#111214" stroke-width="1.5" />
+            <polygon points="732,52 740,56 732,60" fill="#111214" />
+
+            <rect x="740" y="20" width="170" height="72" fill="#FDEEE8" stroke="#C93B10" stroke-width="1.5" />
+            <text x="752" y="42" font-family="JetBrains Mono, monospace" font-size="10" fill="#C93B10" font-weight="600">04 · APPLY TURN</text>
+            <text x="752" y="60" font-family="Inter, sans-serif" font-size="13" fill="#111214" font-weight="600">Runtime Effects</text>
+            <text x="752" y="78" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4E57">auto ↓ · confirm ↑ once</text>
+
+            <rect x="240" y="138" width="200" height="62" fill="#FAF9F5" stroke="#4A4E57" stroke-dasharray="4 3" />
+            <text x="252" y="160" font-family="JetBrains Mono, monospace" font-size="11" fill="#111214" font-weight="600">bundles.json (hot reload)</text>
+            <text x="252" y="178" font-family="Inter, sans-serif" font-size="11" fill="#4A4E57">Re-read per prompt; sha256 notice</text>
+            <line x1="340" y1="138" x2="340" y2="98" stroke="#4A4E57" stroke-width="1.2" />
+            <polygon points="336,100 340,92 344,100" fill="#4A4E57" />
+
+            <rect x="490" y="138" width="420" height="92" fill="#FAF9F5" stroke="#D4D1C7" />
+            <text x="504" y="158" font-family="JetBrains Mono, monospace" font-size="10" fill="#4A4E57" font-weight="600">PER-TURN EFFECTS (AUTO-RESTORES BASELINE TOOLS NEXT TURN)</text>
+
+            <rect x="504" y="170" width="92" height="48" fill="#FFFFFF" stroke="#D4D1C7" />
+            <text x="512" y="190" font-family="JetBrains Mono, monospace" font-size="10" fill="#111214" font-weight="600">Model Chain</text>
+            <text x="512" y="206" font-family="Inter, sans-serif" font-size="10" fill="#4A4E57">cheap → Sonnet</text>
+
+            <rect x="606" y="170" width="92" height="48" fill="#FFFFFF" stroke="#D4D1C7" />
+            <text x="614" y="190" font-family="JetBrains Mono, monospace" font-size="10" fill="#111214" font-weight="600">System Rules</text>
+            <text x="614" y="206" font-family="Inter, sans-serif" font-size="10" fill="#4A4E57">150–400 tok</text>
+
+            <rect x="708" y="170" width="92" height="48" fill="#FFFFFF" stroke="#D4D1C7" />
+            <text x="716" y="190" font-family="JetBrains Mono, monospace" font-size="10" fill="#111214" font-weight="600">Active Tools</text>
+            <text x="716" y="206" font-family="Inter, sans-serif" font-size="10" fill="#4A4E57">🔒 restricted</text>
+
+            <rect x="810" y="170" width="88" height="48" fill="#FFFFFF" stroke="#D4D1C7" />
+            <text x="818" y="190" font-family="JetBrains Mono, monospace" font-size="10" fill="#111214" font-weight="600">Telemetry</text>
+            <text x="818" y="206" font-family="Inter, sans-serif" font-size="10" fill="#4A4E57">1 MiB rotate</text>
+
+            <line x1="825" y1="92" x2="825" y2="138" stroke="#C93B10" stroke-width="1.5" />
+          </svg>
+        </div>
+      </div>
+
+      <!-- Interactive Keyword-Scoring & Merge Simulator -->
+      <div class="figure" id="router-sim">
+        <div class="figure-bar">
+          <span>FIG 02 · LIVE CLASSIFIER SIMULATOR (MIRRORS <code>bundles.json</code> SCORING RULES)</span>
+          <span id="sim-status" style="color:var(--accent);font-weight:600;">⚙ lookup 🔒 · 0 LLM calls</span>
+        </div>
+        <div style="padding:16px; display:grid; gap:14px;">
+          <div style="display:flex; flex-wrap:wrap; gap:8px;" role="group" aria-label="Preset prompts">
+            <button type="button" class="btn" data-prompt="where is the retry logic for blob uploads?">1. Lookup query</button>
+            <button type="button" class="btn" data-prompt="what is the schema of the users table">2. Bare "schema" trap</button>
+            <button type="button" class="btn" data-prompt="rotate the api key and force-push cleanup">3. Destructive action</button>
+            <button type="button" class="btn" data-prompt="design a cross-cutting caching architecture">4. Architecture</button>
+            <button type="button" class="btn" data-prompt="hello">5. Unmatched (69% default)</button>
+          </div>
+          <label style="display:grid; gap:6px; font-family:var(--mono); font-size:11px; color:var(--muted);">
+            TRY ANY PROMPT (SCORED LOCALLY WITH WORD-BOUNDARY REGEXES):
+            <input id="sim-input" type="text" value="what is the schema of the users table"
+              style="font-family:var(--mono); font-size:13px; padding:10px 12px; border:1px solid var(--line-strong); background:var(--bg); color:var(--ink); width:100%;" />
+          </label>
+          <div id="sim-out" style="display:grid; grid-template-columns:minmax(0,1.2fr) minmax(0,1fr); gap:14px;"></div>
+        </div>
+      </div>
+
+      <script>
+        (function () {
+          var PROFILES = [
+            { name: "premium", min: 2, model: "claude-opus-4-8 (no fallback)", thinking: "high", tools: "full + lsp, ast_grep", subagents: "allowed",
+              kw: ["schema", "migration", "secret", "credential"], scopes: ["api key", "force-push", "reset --hard", "branch deletion"] },
+            { name: "architecture", min: 1, model: "deepseek-v4-pro → Sonnet", thinking: "high", tools: "read-only + lsp, ast_grep 🔒", subagents: "allowed",
+              kw: ["design", "redesign", "architecture"], scopes: ["cross-cutting"] },
+            { name: "investigation", min: 1, model: "minimax-m3 → Sonnet", thinking: "medium", tools: "read, lsp, ast_grep, bash", subagents: "allowed",
+              kw: ["debug", "trace", "reproduce"], scopes: ["root cause"] },
+            { name: "implementation", min: 1, model: "minimax-m3 → Sonnet", thinking: "medium", tools: "full write + lsp, ast_grep", subagents: "allowed",
+              kw: ["implement", "refactor"], scopes: ["build feature", "write code"] },
+            { name: "lookup", min: 1, model: "gemini-2.5-flash-lite → deepseek-v4-flash", thinking: "low", tools: "read, grep, glob, lsp, ast_grep 🔒", subagents: "blocked",
+              kw: ["where is", "what is", "find", "explain", "summarize", "schema", "repo", "codebase"], scopes: [] }
+          ];
+          var input = document.getElementById("sim-input");
+          var out = document.getElementById("sim-out");
+          var status = document.getElementById("sim-status");
+
+          function hasWord(text, term) {
+            var esc = term.replace(/[.*+?^${}()|[\]\\]/g, "\\$&");
+            return new RegExp("\\b" + esc + "\\b", "i").test(text);
+          }
+          function run(text) {
+            var rows = PROFILES.map(function (p) {
+              var hits = [], score = 0;
+              p.kw.forEach(function (k) { if (hasWord(text, k)) { score += 1; hits.push(k + "(+1)"); } });
+              p.scopes.forEach(function (s) { if (hasWord(text, s)) { score += 2; hits.push(s + "(+2)"); } });
+              return { p: p, score: score, hits: hits, qualified: score >= p.min };
+            });
+            var qualified = rows.filter(function (r) { return r.qualified; }).sort(function (a, b) { return b.score - a.score; });
+            var win = qualified[0] ? qualified[0].p : {
+              name: "default", model: "cheap default tier (69/100 real prompts)", thinking: "low", tools: "baseline toolset", subagents: "allowed"
+            };
+            status.textContent = "⚙ " + win.name + (win.tools.indexOf("🔒") >= 0 ? " 🔒" : "") + " · " + win.model + " · 0 LLM calls";
+
+            var tableRows = rows.map(function (r) {
+              var isWin = qualified[0] && qualified[0].p.name === r.p.name;
+              return '<tr style="' + (isWin ? 'background:var(--accent-bg);font-weight:600;' : '') + '">'
+                + '<td class="mono">' + r.p.name + '</td>'
+                + '<td class="mono">' + r.score + ' / ' + r.p.min + '</td>'
+                + '<td class="mono">' + (r.hits.length ? r.hits.join(", ") : "—") + '</td>'
+                + '</tr>';
+            }).join("");
+
+            out.innerHTML =
+              '<div class="table-wrap" style="margin:0;"><table><thead><tr><th>Profile</th><th>Score/Min</th><th>Matched Terms</th></tr></thead><tbody>' + tableRows + '</tbody></table></div>'
+              + '<div class="term" style="margin:0;"><div class="term-head">winning route · applied for 1 turn</div>'
+              + '<div class="term-body"><span class="term-accent">profile:</span>   ' + win.name
+              + '\n<span class="term-accent">model:</span>     ' + win.model
+              + '\n<span class="term-accent">thinking:</span>  ' + win.thinking
+              + '\n<span class="term-accent">tools:</span>     ' + win.tools
+              + '\n<span class="term-accent">subagents:</span> ' + win.subagents + '</div></div>';
+          }
+
+          document.querySelectorAll("#router-sim button[data-prompt]").forEach(function (btn) {
+            btn.addEventListener("click", function () { input.value = btn.dataset.prompt; run(input.value); });
+          });
+          input.addEventListener("input", function () { run(input.value); });
+          run(input.value);
+        })();
+      </script>
 
       <div class="table-wrap">
         <table>
@@ -282,7 +421,7 @@ pair and persist in model-decisions.json.</div>
       </div>
       <div class="spread">
         <div class="prose">
-          <p><strong>Automated checks:</strong> <code>npm run check</code> runs strict TypeScript checks plus all 139 <code>node:test</code> cases—including reachability tests proving every profile's trigger prompt still wins after keyword edits.</p>
+          <p><strong>Automated checks:</strong> <code>npm run check</code> runs strict TypeScript checks plus all 168 <code>node:test</code> cases—including reachability tests proving every profile's trigger prompt still wins after keyword edits.</p>
           <p><strong>Reproducible spend audit:</strong> <code>npm run replay -- --prompts &lt;file&gt;</code> replays real prompt logs against <code>data/prices.json</code> and compares routed spend to all-Sonnet and all-Opus baselines.</p>
         </div>
         <aside class="margin-note" aria-label="Known gaps and caveats">

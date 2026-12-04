@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,20 +11,20 @@
 <meta property="og:description" content="Case study: word-level PDF diffing with OCR fallback, the same problem as my day job with the opposite approach.">
 <meta property="og:url" content="https://sahidhh.github.io/portfolio/projects/pdf-diff.html">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0c111c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c111c%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e6b96a%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111214%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C93B10%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{background:"transparent",primaryColor:"#1a2130",primaryTextColor:"#f3f5f9",primaryBorderColor:"#3a4a66",lineColor:"#9aa4b5",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
+<script>mermaid.initialize({startOnLoad:true,theme:"neutral",themeVariables:{darkMode:false,background:"#FFFFFF",primaryColor:"#F6F5F0",primaryTextColor:"#111214",primaryBorderColor:"#111214",lineColor:"#111214",secondaryColor:"#EFEDE6",tertiaryColor:"#FDEEE8",edgeLabelBackground:"#FFFFFF",clusterBkg:"#FAF9F5",clusterBorder:"#4A4E57",textColor:"#111214",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <main class="cs" id="main">
-  <p class="crumb"><a href="../index.html#projects">← Sahidhullah H · Projects</a></p>
+  <p class="crumb"><a href="../index.html#projects">â† Sahidhullah H Â· Projects</a></p>
   <div class="cs-head">
     <div>
       <h1>PDF Diff Tool: same problem as work, the opposite approach</h1>
@@ -67,7 +67,7 @@ flowchart LR
   D --> R[render\nhighlight boxes over page image\nor del/ins text view]
       </pre>
       <div class="demo">
-        <div class="demo-head"><span>Form 1120 · 2024 · text layer (PyMuPDF)</span><span>Form 1120 · 2025 · text layer (PyMuPDF)</span></div>
+        <div class="demo-head"><span>Form 1120 Â· 2024 Â· text layer (PyMuPDF)</span><span>Form 1120 Â· 2025 Â· text layer (PyMuPDF)</span></div>
         <div class="demo-body">
           <div><span class="dim">Line 29</span> Net operating loss deduction <del>(see instructions)</del><br><span class="dim">Line 30</span> Taxable income. Subtract line 29c from line 28<br><span class="dim">Line 31</span> Total tax (Schedule J, Part I, line <del>11</del>)</div>
           <div><span class="dim">Line 29</span> Net operating loss deduction <ins>(attach statement)</ins><br><span class="dim">Line 30</span> Taxable income. Subtract line 29c from line 28<br><span class="dim">Line 31</span> Total tax (Schedule J, Part I, line <ins>12</ins>)</div>
@@ -82,7 +82,7 @@ flowchart LR
     <div class="wide">
       <div class="shots">
         <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>PDF view · page 1 of 3</span></div>
+          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>PDF view Â· page 1 of 3</span></div>
             <div class="ui-body"><div class="pages">
               <div class="page"><small>text layer</small><i class="w7"></i><i class="w9"></i><i class="w8"></i><i class="w9"></i><i class="w5"></i><i class="w9"></i><i class="w8"></i><i class="w7"></i><i class="w9"></i><b style="left:52%;top:31%;width:22%;height:4%"></b><b style="left:70%;top:52%;width:9%;height:4%"></b></div>
               <div class="page"><small>OCR</small><i class="w7"></i><i class="w9"></i><i class="w8"></i><i class="w9"></i><i class="w5"></i><i class="w9"></i><i class="w8"></i><i class="w7"></i><i class="w9"></i><b class="ins" style="left:52%;top:31%;width:26%;height:4%"></b><b class="ins" style="left:70%;top:52%;width:9%;height:4%"></b><b class="ins" style="left:14%;top:73%;width:34%;height:4%"></b></div>
@@ -90,7 +90,7 @@ flowchart LR
           <p class="ui-cap"><b>PDF view.</b> Boxes are word bounding boxes as page percentages; hover shows the word. Right page came from OCR and is badged.</p>
         </div>
         <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Text view · same opcodes</span></div>
+          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Text view Â· same opcodes</span></div>
             <div class="demo-body" style="font-size:12px">
               <div><span class="dim">p1</span> Net operating loss deduction <del>(see instructions)</del><br><span class="dim">p1</span> Total tax (Schedule J, Part I, line <del>11</del>)<br><span class="dim">p2</span> <span class="dim">(no changes)</span></div>
               <div><span class="dim">p1</span> Net operating loss deduction <ins>(attach statement)</ins><br><span class="dim">p1</span> Total tax (Schedule J, Part I, line <ins>12</ins>)<br><span class="dim">p2</span> <ins>Part IV: Reconciliation of Net Income</ins></div>
@@ -122,8 +122,8 @@ flowchart LR
       <div class="demo">
         <div class="demo-head"><span>Work: config-driven</span><span>Side project: schema-free</span></div>
         <div class="demo-body" style="font-family:var(--sans);font-size:14px;line-height:1.5">
-          <div>Locator schema per form (~1 day each)<br>Field-level: "Line 31 changed 11 → 12"<br>Knows which fields matter<br>LLM summary per change<br>.NET API · Azure Blob · Python worker · PostgreSQL<br>500+ documents per review cycle</div>
-          <div>No setup; any two PDFs<br>Word-level: what text changed, where on the page<br>Treats every word equally; noise filtered by <code>clean()</code><br>No LLM<br>FastAPI · PyMuPDF · Tesseract · difflib, in memory<br>Two documents at a time</div>
+          <div>Locator schema per form (~1 day each)<br>Field-level: "Line 31 changed 11 â†’ 12"<br>Knows which fields matter<br>LLM summary per change<br>.NET API Â· Azure Blob Â· Python worker Â· PostgreSQL<br>500+ documents per review cycle</div>
+          <div>No setup; any two PDFs<br>Word-level: what text changed, where on the page<br>Treats every word equally; noise filtered by <code>clean()</code><br>No LLM<br>FastAPI Â· PyMuPDF Â· Tesseract Â· difflib, in memory<br>Two documents at a time</div>
         </div>
       </div>
       <p>Where it landed: the schema-free diff is the right first look ("did anything change on this page?"), and the config-driven pipeline is the right answer for reviewers who need to know <i>which field</i> changed. I'd use the first to decide whether the second is worth running.</p>
@@ -135,7 +135,7 @@ flowchart LR
   </div>
 
   <p class="ask">Want the longer version, or the parts I left out? <a href="mailto:sahidhullah@gmail.com">sahidhullah@gmail.com</a></p>
-  <div class="next"><a href="job-pipeline.html">← Job Discovery Pipeline</a><a href="freelance-radar.html">Next: Freelance Radar →<small>a CRM with no server, on purpose</small></a></div>
+  <div class="next"><a href="job-pipeline.html">â† Job Discovery Pipeline</a><a href="freelance-radar.html">Next: Freelance Radar â†’<small>a CRM with no server, on purpose</small></a></div>
 </main>
 </body>
 </html>

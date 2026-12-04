@@ -1,4 +1,4 @@
-<!DOCTYPE html>
+﻿<!DOCTYPE html>
 <html lang="en">
 <head>
 <meta charset="UTF-8">
@@ -11,20 +11,20 @@
 <meta property="og:description" content="Case study: a local-first freelance CRM with no server, on purpose.">
 <meta property="og:url" content="https://sahidhh.github.io/portfolio/projects/freelance-radar.html">
 <meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0c111c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c111c%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e6b96a%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
+<meta name="theme-color" content="#F6F5F0">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111214%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C93B10%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{background:"transparent",primaryColor:"#1a2130",primaryTextColor:"#f3f5f9",primaryBorderColor:"#3a4a66",lineColor:"#9aa4b5",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
+<script>mermaid.initialize({startOnLoad:true,theme:"neutral",themeVariables:{darkMode:false,background:"#FFFFFF",primaryColor:"#F6F5F0",primaryTextColor:"#111214",primaryBorderColor:"#111214",lineColor:"#111214",secondaryColor:"#EFEDE6",tertiaryColor:"#FDEEE8",edgeLabelBackground:"#FFFFFF",clusterBkg:"#FAF9F5",clusterBorder:"#4A4E57",textColor:"#111214",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
 </head>
 <body>
 <div class="grain" aria-hidden="true"></div>
 <a class="skip" href="#main">Skip to content</a>
 <main class="cs" id="main">
-  <p class="crumb"><a href="../index.html#projects">← Sahidhullah H · Projects</a></p>
+  <p class="crumb"><a href="../index.html#projects">â† Sahidhullah H Â· Projects</a></p>
   <div class="cs-head">
     <div>
       <h1>Freelance Radar: a CRM with no server, on purpose</h1>
@@ -60,10 +60,10 @@ flowchart LR
   F[public job feeds\nRemoteOK, Remotive, Arbeitnow, JobDataLake] --> D[Discover]
   D -->|one click| L[Lead]
   L --> Q[qualify: score + reason\noptional PageSpeed audit of their site]
-  Q --> O[Outreach\nresearch prompt → draft → mailto]
+  Q --> O[Outreach\nresearch prompt â†’ draft â†’ mailto]
   O --> FU[follow up]
   FU --> P[Project\nvalue, dates, payments]
-  L & Q & O & FU & P --- DB[(IndexedDB\nleads · outreach · projects · activities)]
+  L & Q & O & FU & P --- DB[(IndexedDB\nleads Â· outreach Â· projects Â· activities)]
       </pre>
       <p style="max-width:66ch">Pages never touch IndexedDB directly: a <code>db/</code> layer owns the four stores and export/import. Pure logic (next action, outreach templates, DM budget pacing, feed normalisers) lives in <code>lib/</code> and is tested against captured real API responses.</p>
     </div>
@@ -88,20 +88,20 @@ flowchart LR
         <div>
           <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Pipeline</span></div>
             <div class="ui-body"><div class="kan">
-              <div><strong class="kh">New → qualify</strong><p>Harbor Yoga<small>found via Remotive</small></p><p>Delta Tiles<small>referral</small></p></div>
-              <div><strong class="kh">Qualified → research</strong><p>Kavya Dental<small>score 78</small></p></div>
-              <div><strong class="kh">Contacted → follow up</strong><p>Northwind Bakery<small>day 4</small></p><p>Pixel Print<small>day 1</small></p></div>
-              <div><strong class="kh">Won → project</strong><p>Ola Studio<small>$1,800</small></p></div>
+              <div><strong class="kh">New â†’ qualify</strong><p>Harbor Yoga<small>found via Remotive</small></p><p>Delta Tiles<small>referral</small></p></div>
+              <div><strong class="kh">Qualified â†’ research</strong><p>Kavya Dental<small>score 78</small></p></div>
+              <div><strong class="kh">Contacted â†’ follow up</strong><p>Northwind Bakery<small>day 4</small></p><p>Pixel Print<small>day 1</small></p></div>
+              <div><strong class="kh">Won â†’ project</strong><p>Ola Studio<small>$1,800</small></p></div>
             </div></div></div>
           <p class="ui-cap"><b>Pipeline.</b> Each column header is its next action.</p>
         </div>
         <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Lead · Kavya Dental</span></div>
+          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>Lead Â· Kavya Dental</span></div>
             <div class="ui-body"><div class="ui-list">
               <div><span>Score</span><em><span class="chip hi">78</span> slow site, no booking form</em></div>
               <div><span>PageSpeed (mobile)</span><em><span class="chip no">41</span> LCP 6.2 s</em></div>
               <div><span>Next action</span><em>Send outreach</em></div>
-              <div><span>Draft</span><em>"Your site takes 6 s to load on mobile…"</em></div>
+              <div><span>Draft</span><em>"Your site takes 6 s to load on mobileâ€¦"</em></div>
               <div><span>Send</span><em><span class="chip ok">opens mailto:</span></em></div>
             </div></div></div>
           <p class="ui-cap"><b>Lead detail.</b> The audit gives a concrete pitch; the app never sends anything itself.</p>
@@ -136,7 +136,7 @@ flowchart LR
   </div>
 
   <p class="ask">Want the longer version, or the parts I left out? <a href="mailto:sahidhullah@gmail.com">sahidhullah@gmail.com</a></p>
-  <div class="next"><a href="pdf-diff.html">← PDF Diff Tool</a><a href="pi-agentic.html">Next: Sandboxed Coding Agents →<small>free models, checked output</small></a></div>
+  <div class="next"><a href="pdf-diff.html">â† PDF Diff Tool</a><a href="pi-agentic.html">Next: Sandboxed Coding Agents â†’<small>free models, checked output</small></a></div>
 </main>
 </body>
 </html>
