@@ -4,8 +4,9 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profile Router — Case Study | Sahidhullah H</title>
-  <meta name="description" content="Profile Router cuts coding-agent spend 82% ($0.16 vs $0.90 all-Sonnet per 100 real prompts, commit c428e91) with zero LLM calls in the classifier." />
+  <meta name="description" content="Profile Router priced replay drops to $0.16 vs $0.90 all-Sonnet (-83%) per 100 real prompts (commit c428e91) with zero LLM calls in the classifier." />
   <link rel="canonical" href="https://sahidhh.github.io/portfolio/projects/profile-router.html" />
+  <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111214%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C93B10%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
@@ -14,7 +15,7 @@
 <body>
   <a class="skip" href="#main">Skip to content</a>
 
-  <main class="page" id="main">
+  <main class="wrap" id="main">
     <nav class="topbar" aria-label="Case study navigation">
       <a href="../index.html#projects">← SAHIDHULLAH H · PROJECTS</a>
       <div class="topbar-links">
@@ -27,16 +28,16 @@
     <!-- 00 / SPEC & PROOF HEADER -->
     <header class="hero">
       <div class="spec-tag">CASE STUDY 01 · SYSTEMS &amp; AI TOOLING · SPEC REV 2026-12-04</div>
-      <h1>Profile Router: Cut Coding-Agent Spend 82% With Zero LLM Routing Calls</h1>
+      <h1>Profile Router: Priced Replay Drops 83% With Zero LLM Routing Calls</h1>
       <p class="thesis">
-        A zero-dependency TypeScript extension for the OMP coding-agent CLI that scores every prompt by word-boundary keywords—sending lookups to cheap models while locking destructive actions to Claude Opus.
+        A zero-dependency TypeScript extension for the OMP coding-agent CLI that scores every prompt by word-boundary keywords—sending unmatched and lookup turns to cheap models while locking destructive actions to Claude Opus.
       </p>
 
       <div class="proof-strip" role="region" aria-label="Verified project metrics">
         <div class="proof-cell">
           <div class="proof-val highlight">$0.16 / 100</div>
-          <div class="proof-key">Measured Spend (−82%)</div>
-          <div class="proof-sub">vs. $0.90 all-Sonnet &amp; $2.25 all-Opus on 100 real prompts (<code>c428e91</code>).</div>
+          <div class="proof-key">Priced Replay (−83%)</div>
+          <div class="proof-sub">vs. $0.90 all-Sonnet &amp; $2.25 all-Opus on 100 real prompts (<a href="https://github.com/sahidhh/profile-router/commit/c428e91" target="_blank" rel="noopener"><code>c428e91 ↗</code></a>).</div>
         </div>
         <div class="proof-cell">
           <div class="proof-val">0 LLM calls</div>
@@ -44,14 +45,14 @@
           <div class="proof-sub">Deterministic regex word-boundary scoring on <code>before_agent_start</code>.</div>
         </div>
         <div class="proof-cell">
-          <div class="proof-val">139 tests</div>
+          <div class="proof-val">168 tests</div>
           <div class="proof-key">Reachability + Locks</div>
-          <div class="proof-sub"><code>node:test</code> suite guards keyword collisions &amp; live regressions.</div>
+          <div class="proof-sub"><code>node:test</code> suite guards keyword collisions &amp; observed regressions.</div>
         </div>
         <div class="proof-cell">
-          <div class="proof-val">1 TS file</div>
-          <div class="proof-key">Zero Runtime Deps</div>
-          <div class="proof-sub">~884 LOC + <code>bundles.json</code>. Node built-ins only; fail-open.</div>
+          <div class="proof-val">0 runtime deps</div>
+          <div class="proof-key">Node Built-Ins Only</div>
+          <div class="proof-sub">1 core TS extension (<code>profile-router.ts</code>) + <code>bundles.json</code> + <code>replay-cost.ts</code>.</div>
         </div>
       </div>
 
@@ -113,7 +114,7 @@
             <tr>
               <td class="mono">"where is the retry logic for blob uploads?"</td>
               <td><span class="badge ok">lookup</span></td>
-              <td><code>gemini-2.5-flash-lite</code> · thinking: low · tools locked to read/lsp/ast_grep · subagents blocked</td>
+              <td><code>gemini-2.5-flash-lite</code> · thinking: low · tools locked to read, grep, glob, lsp, ast_grep · subagents blocked</td>
             </tr>
             <tr>
               <td class="mono">"what is the schema of the users table"</td>
@@ -134,7 +135,7 @@
     <section aria-labelledby="s03">
       <div class="sec-head">
         <span class="sec-num">03 /</span>
-        <h2 id="s03">Measured replay cost: $0.16 vs. $0.90 all-Sonnet on 100 real prompts</h2>
+        <h2 id="s03">Priced replay: $0.16 vs. $0.90 all-Sonnet on 100 real prompts (−83%)</h2>
       </div>
 
       <div class="table-wrap" style="margin-top:0;">
@@ -149,12 +150,12 @@
           </thead>
           <tbody>
             <tr>
-              <td><strong>Profile Router (Measured)</strong></td>
+              <td><strong>Profile Router (Priced Replay)</strong></td>
               <td class="num-col"><strong style="color:var(--accent);">$0.16</strong></td>
               <td>
                 <div class="bar-row">
                   <div class="bar-track"><div class="bar-fill accent" style="width:7.1%;"></div></div>
-                  <span class="mono">69/100 cheap</span>
+                  <span class="mono">69/100 cheap default</span>
                 </div>
               </td>
               <td class="num-col">Baseline</td>
@@ -168,7 +169,7 @@
                   <span class="mono">5.6×</span>
                 </div>
               </td>
-              <td class="num-col"><strong>−82% saved</strong></td>
+              <td class="num-col"><strong>−83% saved</strong></td>
             </tr>
             <tr>
               <td>All-Opus (unrouted)</td>
@@ -186,8 +187,9 @@
       </div>
 
       <div class="meta-row" style="border-bottom:0; padding-top:10px;">
-        <span><strong>METHODOLOGY:</strong> <code>replay-cost.ts</code> (<code>c428e91</code>, 2026-12-04) · 100 redacted prompts sampled from <code>~/.claude/history.jsonl</code> (seed 255) · 100/100 routing parity · 6 verified provider prices in <code>data/prices.json</code>.</span>
-        <span><strong>OVERHEAD:</strong> 150–400 tokens/turn for injected rules.</span>
+        <span><strong>ATTRIBUTION:</strong> 69/100 prompts matched no keyword and fell to the cheap default; keyword routing alone does not explain the saving.</span>
+        <span><strong>METHODOLOGY:</strong> <code>replay-cost.ts</code> (<a href="https://github.com/sahidhh/profile-router/commit/c428e91" target="_blank" rel="noopener"><code>c428e91 ↗</code></a>, 2026-12-04) · 100 redacted prompts from <code>~/.claude/history.jsonl</code> (seed 255) · 100/100 routing parity · 6 provider prices in <code>data/prices.json</code>.</span>
+        <span><strong>LIMITS:</strong> Fixed tokens per prompt, thinking tokens not priced, no automated check on answer quality, plus 150–400 tokens/turn injected rules overhead.</span>
       </div>
     </section>
 
@@ -195,7 +197,7 @@
     <section aria-labelledby="s04">
       <div class="sec-head">
         <span class="sec-num">04 /</span>
-        <h2 id="s04">Production bug D-F2, falsified belief D-F1, and key tradeoffs</h2>
+        <h2 id="s04">Observed co-match bug D-F2, falsified belief D-F1, and key tradeoffs</h2>
       </div>
 
       <div class="table-wrap" style="margin-top:0;">
@@ -211,7 +213,7 @@
           <tbody>
             <tr>
               <td class="mono"><strong>D-F2</strong></td>
-              <td><strong>Live co-match bug:</strong> <code>lookup+investigation</code> lifted <code>lookup</code>'s subagent ban because <code>disabledAgents</code> merges by intersection.</td>
+              <td><strong>Observed co-match bug:</strong> <code>lookup+investigation</code> lifted <code>lookup</code>'s subagent ban because <code>disabledAgents</code> merges by intersection.</td>
               <td>Raising <code>minScore: 3</code> broke single-keyword election; weight-2 verbs flipped a locked fixture.</td>
               <td>Moved breadth nouns (<code>repo</code>, <code>codebase</code>, <code>project</code>) to <code>lookup</code> alone and locked a regression test.</td>
             </tr>
