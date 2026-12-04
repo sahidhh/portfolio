@@ -128,7 +128,10 @@ flowchart LR
   <div class="cs-body">
     <h2>Results</h2>
     <div class="wide">
+      <p>Measured on the live database (2026-12-04): the keyword gate keeps 276 of 1,365 scored jobs (20.2%) away from the LLM, and none of 15 sampled skipped jobs was relevant in a blind review. The same review found the alert threshold too strict: 12 of 15 jobs just below it were relevant. <a href="https://github.com/sahidhh/job-scraper/blob/main/docs/proofs/gate-metrics.md">Method and limits</a>.</p>
       <div class="results">
+        <div><b>20.2%</b><span>of LLM calls skipped by the keyword gate (276 of 1,365 jobs)</span></div>
+        <div><b>0 of 15</b><span>sampled skipped jobs judged relevant in a blind review</span></div>
         <div><b>2×/day</b><span>fully unattended runs</span></div>
         <div><b>6</b><span>sources normalized into one schema</span></div>
         <div><b>7</b><span>GitHub Actions workflows: scrape, rescore, migrate, validate, verify, maintenance, CI</span></div>

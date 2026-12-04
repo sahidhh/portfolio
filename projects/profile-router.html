@@ -141,7 +141,10 @@ architecture       0    1  -
   <div class="cs-body">
     <h2>Results</h2>
     <div class="wide">
+      <p>Replay of 100 real prompts from my own coding-agent history (randomly sampled, then redacted; redaction changed no routing decision), priced at list rates on 2026-12-04: $0.16 per 100 prompts routed, against $0.90 if every prompt went to Sonnet and $2.25 if every prompt went to Opus. Most of the saving comes from the 69 prompts with no keyword match, which go to the cheap default model. Fixed tokens per prompt, thinking not priced, no answer-quality check. <a href="https://github.com/sahidhh/profile-router/blob/main/docs/proofs/replay-cost.md">Method and limits</a>.</p>
       <div class="results">
+        <div><b>93%</b><span>lower cost than all-Opus on 100 real prompts ($0.16 vs $2.25 per 100)</span></div>
+        <div><b>83%</b><span>lower cost than all-Sonnet ($0.16 vs $0.90 per 100)</span></div>
         <div><b>Gated</b><span>destructive prompts stay on the premium tier, which has no cheaper fallback</span></div>
         <div><b>0</b><span>LLM calls spent on routing</span></div>
         <div><b>7</b><span>profiles, all reachable by test</span></div>
