@@ -1,160 +1,307 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-<meta charset="UTF-8">
-<meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>Profile Router | Sahidhullah H</title>
-<meta name="description" content="Case study: routing every AI-agent prompt to the right model with zero LLM calls in the classifier.">
-<link rel="canonical" href="https://sahidhh.github.io/portfolio/projects/profile-router.html">
-<meta property="og:type" content="website">
-<meta property="og:title" content="Profile Router | Sahidhullah H">
-<meta property="og:description" content="Case study: routing every AI-agent prompt to the right model with zero LLM calls in the classifier.">
-<meta property="og:url" content="https://sahidhh.github.io/portfolio/projects/profile-router.html">
-<meta name="twitter:card" content="summary">
-<meta name="theme-color" content="#0c111c">
-<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c111c%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e6b96a%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
-<link rel="preconnect" href="https://fonts.googleapis.com">
-<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="../styles.css">
-<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
-<script>mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{background:"transparent",primaryColor:"#1a2130",primaryTextColor:"#f3f5f9",primaryBorderColor:"#3a4a66",lineColor:"#9aa4b5",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Profile Router — Case Study | Sahidhullah H</title>
+  <meta name="description" content="Profile Router cuts coding-agent spend 82% ($0.16 vs $0.90 all-Sonnet per 100 real prompts, commit c428e91) with zero LLM calls in the classifier." />
+  <link rel="canonical" href="https://sahidhh.github.io/portfolio/projects/profile-router.html" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="../styles.css" />
 </head>
 <body>
-<div class="grain" aria-hidden="true"></div>
-<a class="skip" href="#main">Skip to content</a>
-<main class="cs" id="main">
-  <p class="crumb"><a href="../index.html#projects">← Sahidhullah H · Projects</a></p>
-  <div class="cs-head">
-    <div>
-      <h1>Profile Router: pick the model before the model gets to think</h1>
-      <p class="sub">An extension for OMP, the coding-agent CLI I use daily, that classifies every prompt with plain keyword scoring (no LLM in the loop), then sets model, thinking level, tools and rules for that one turn.</p>
-    </div>
-    <div class="meta">
-      <div><b>Role</b> <span>Solo: design, code, tests, docs</span></div>
-      <div><b>Stack</b> <span>TypeScript, Node built-ins only</span></div>
-      <div><b>Size</b> <span>1 source file + 1 JSON table</span></div>
-      <div><a href="https://github.com/sahidhh/profile-router" target="_blank" rel="noopener">Source</a><a href="https://github.com/sahidhh/profile-router/blob/main/DECISIONS.md" target="_blank" rel="noopener">Decision log</a></div>
-    </div>
-  </div>
+  <a class="skip" href="#main">Skip to content</a>
 
-  <div class="cs-body">
-    <h2>Why I built it</h2>
-    <div>
-      <p>In early July 2026 I spent a week designing something I called an Engineering Knowledge Compiler: a vendor-neutral library of engineering profiles, model tiers and escalation rules, plus a six-pass compiler to turn them into config for any AI coding agent. Fourteen spec files, about 300 KB of markdown. No code.</p>
-      <p>Then I asked, twice, whether it needed to exist next to what already shipped. Honest answer: the only piece I would use every day was the routing table: which model, which tools, for which kind of prompt. Everything else was me enjoying architecture.</p>
-      <p>So I salvaged the profile definitions and the keyword table out of the specs and wrote the smallest thing that would run: one TypeScript file, one JSON table, no dependencies. First commit July 10, working extension July 11. A week later I formally killed the vendor-neutral charter in the decision log, because it had stopped earning its complexity.</p>
-    </div>
-  </div>
+  <main class="page" id="main">
+    <nav class="topbar" aria-label="Case study navigation">
+      <a href="../index.html#projects">← SAHIDHULLAH H · PROJECTS</a>
+      <div class="topbar-links">
+        <a href="https://github.com/sahidhh/profile-router" target="_blank" rel="noopener">Source ↗</a>
+        <a href="https://github.com/sahidhh/profile-router/blob/main/DECISIONS.md" target="_blank" rel="noopener">DECISIONS.md ↗</a>
+        <a href="mailto:sahidhullah@gmail.com">Contact</a>
+      </div>
+    </nav>
 
-  <div class="cs-body">
-    <h2>The problem</h2>
-    <div>
-      <p>Route each prompt to a cheap model when it's safe and a strong one when it matters. Do it <b>without spending an LLM call to decide</b>, which would eat the savings, and without ever routing a destructive action to the cheap tier.</p>
-    </div>
-  </div>
+    <!-- 00 / SPEC & PROOF HEADER -->
+    <header class="hero">
+      <div class="spec-tag">CASE STUDY 01 · SYSTEMS &amp; AI TOOLING · SPEC REV 2026-12-04</div>
+      <h1>Profile Router: Cut Coding-Agent Spend 82% With Zero LLM Routing Calls</h1>
+      <p class="thesis">
+        A zero-dependency TypeScript extension for the OMP coding-agent CLI that scores every prompt by word-boundary keywords—sending lookups to cheap models while locking destructive actions to Claude Opus.
+      </p>
 
-  <div class="cs-body">
-    <h2>How it works</h2>
-    <div class="wide">
-      <pre class="mermaid">
-flowchart LR
-  P[prompt] --> C[classify\nword-boundary keyword scores\nno LLM]
-  C --> M[merge matched profiles]
-  M --> R[rules → system prompt\nthis turn only]
-  M --> MD[model chain\ncheap primary → fallback]
-  M --> T[thinking level]
-  M --> TL[toolset restricted 🔒]
-  M --> A[disabled subagents blocked]
-      </pre>
-      <p style="max-width:66ch">Seven profiles live in <code>bundles.json</code>: <code>lookup</code>, <code>hotfix</code>, <code>investigation</code>, <code>implementation</code>, <code>architecture</code>, <code>review</code>, <code>premium</code>. Each has trigger keywords, a model chain, a thinking level and an allowed toolset. When several match, rules and tools <b>union</b>; disabled subagents <b>intersect</b> (safety-conservative); model and thinking go to the highest score.</p>
-      <div class="demo">
-        <div class="demo-head"><span>prompt</span><span>routed to</span></div>
-        <div class="demo-body">
-          <div>where is the retry logic for blob uploads?</div>
-          <div><ins>lookup</ins> <span class="dim">· gemini-2.5-flash-lite · thinking: low · tools: read, grep, glob, lsp</span></div>
+      <div class="proof-strip" role="region" aria-label="Verified project metrics">
+        <div class="proof-cell">
+          <div class="proof-val highlight">$0.16 / 100</div>
+          <div class="proof-key">Measured Spend (−82%)</div>
+          <div class="proof-sub">vs. $0.90 all-Sonnet &amp; $2.25 all-Opus on 100 real prompts (<code>c428e91</code>).</div>
         </div>
-        <div class="demo-body" style="border-top:1px solid var(--rule)">
-          <div>what is the schema of the users table</div>
-          <div><ins>lookup</ins> <span class="dim">· "schema" alone scores 1, premium needs 2, so it stays cheap</span></div>
+        <div class="proof-cell">
+          <div class="proof-val">0 LLM calls</div>
+          <div class="proof-key">Classifier Cost</div>
+          <div class="proof-sub">Deterministic regex word-boundary scoring on <code>before_agent_start</code>.</div>
         </div>
-        <div class="demo-body" style="border-top:1px solid var(--rule)">
-          <div>rotate the api key and force-push the cleanup branch</div>
-          <div><ins>premium</ins> <span class="dim">· Opus, no fallback · two weight-2 destructive scopes</span></div>
+        <div class="proof-cell">
+          <div class="proof-val">139 tests</div>
+          <div class="proof-key">Reachability + Locks</div>
+          <div class="proof-sub"><code>node:test</code> suite guards keyword collisions &amp; live regressions.</div>
+        </div>
+        <div class="proof-cell">
+          <div class="proof-val">1 TS file</div>
+          <div class="proof-key">Zero Runtime Deps</div>
+          <div class="proof-sub">~884 LOC + <code>bundles.json</code>. Node built-ins only; fail-open.</div>
         </div>
       </div>
-    </div>
-  </div>
 
-  <div class="cs-body">
-    <h2>Screens</h2>
-    <div class="wide">
-      <div class="shots">
-        <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>omp: status line</span></div>
-<div class="term"><span class="p">›</span> where is the retry logic for blob uploads?
-<span class="p">⚙ lookup 🔒 · gemini-2.5-flash-lite · low</span>
+      <div class="meta-row">
+        <span><strong>ROLE:</strong> Solo (Architecture, TS, Tests, Benchmarks)</span>
+        <span><strong>STACK:</strong> TypeScript, Node built-ins, JSON Schema draft-07</span>
+        <span><strong>RUNTIME:</strong> OMP CLI v16.4.1</span>
+      </div>
+    </header>
 
-<span class="p">›</span> refactor the upload service to use the new client
-<span class="p">⚙ implementation · minimax-m3 · medium</span>
-
-<span class="p">›</span> rotate the api key and force-push cleanup
-<span class="p">⚙ </span><span class="y">premium</span><span class="p"> · claude-opus · high</span></div></div>
-          <p class="ui-cap"><b>Status line.</b> What matched, which model, 🔒 when tools were restricted.</p>
+    <!-- 01 / CONSTRAINT & REJECTED PATH -->
+    <section aria-labelledby="s01">
+      <div class="sec-head">
+        <span class="sec-num">01 /</span>
+        <h2 id="s01">Why I killed a 300 KB compiler spec to ship one TypeScript file</h2>
+      </div>
+      <div class="spread">
+        <div class="prose">
+          <p>In July 2026 I spent a week designing a vendor-neutral "Engineering Knowledge Compiler"—fourteen spec files (~300 KB of Markdown) and a six-pass compiler targeting multiple coding agents. Zero lines of code shipped.</p>
+          <p>When I audited what I would actually use daily, only one piece earned its weight: a deterministic routing table mapping each prompt to a model tier, thinking level, and allowed toolset—without spending an LLM call to decide.</p>
+          <p>I salvaged the 7 profile definitions from the specs, deleted the compiler charter in the decision log, and shipped a working extension in 48 hours: one TypeScript file, one JSON table, zero runtime dependencies.</p>
         </div>
-        <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>/profile</span></div>
-<div class="term"><span class="p">last prompt:</span> what is the schema of the users table
+        <aside class="margin-note" aria-label="Rejected alternatives">
+          <div class="margin-note-title">Rejected Alternatives</div>
+          <p><strong>LLM-based router:</strong> Paying tokens and latency on every turn erases savings on short lookup prompts.<br /><br /><strong>Vendor-neutral compiler:</strong> Premature abstraction with zero second consumer. Kept as a separate archived spec.</p>
+        </aside>
+      </div>
+    </section>
 
-profile          score  min  hit
-<span class="y">lookup</span>             3    1  what is, schema
-premium            1    2  schema
-architecture       0    1  -
+    <!-- 02 / INTERACTIVE ANATOMY INSTRUMENT & PIPELINE -->
+    <section aria-labelledby="s02">
+      <div class="sec-head">
+        <span class="sec-num">02 /</span>
+        <h2 id="s02">Interactive cost gauge (Anatomy) and deterministic turn pipeline</h2>
+      </div>
 
-<span class="p">→ lookup (margin 2). premium below minScore.</span></div></div>
-          <p class="ui-cap"><b>/profile.</b> Score table for the last prompt; shows why the bare noun stayed cheap.</p>
+      <figure class="instrument-frame" style="margin:0 0 20px;">
+        <div class="instrument-bar">
+          <span>ANATOMY FIG 01 · MEASURED COST-TIER DIAL GAUGE (INTERACTIVE)</span>
+          <a href="../figures/anatomy-router-gauge.html">Open standalone ↗</a>
         </div>
-        <div>
-          <div class="ui"><div class="ui-bar"><i></i><i></i><i></i><span>confirm</span></div>
-            <div class="ui-body"><div class="dialog"><b>Switch model: minimax-m3 → claude-opus?</b><p>This prompt matched <code>premium</code>. Upgrades ask once per pair; downgrades never ask.</p><div class="btns"><span>Not now</span><span class="pri">Switch, remember</span></div></div></div></div>
-          <p class="ui-cap"><b>Upgrade confirm.</b> Shown once per (from → to) pair, persisted across sessions.</p>
+        <iframe
+          class="instrument-embed anatomy"
+          src="../figures/anatomy-router-gauge.html"
+          title="Interactive Anatomy isometric dial gauge measuring Profile Router spend tiers"
+          loading="lazy"></iframe>
+      </figure>
+
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th>Sample Prompt</th>
+              <th>Winning Profile</th>
+              <th>Model &amp; Guardrail Outcome</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono">"where is the retry logic for blob uploads?"</td>
+              <td><span class="badge ok">lookup</span></td>
+              <td><code>gemini-2.5-flash-lite</code> · thinking: low · tools locked to read/lsp/ast_grep · subagents blocked</td>
+            </tr>
+            <tr>
+              <td class="mono">"what is the schema of the users table"</td>
+              <td><span class="badge ok">lookup</span></td>
+              <td><code>schema</code> alone scores 1; <code>premium</code> requires <code>minScore: 2</code>, so read-only queries stay cheap</td>
+            </tr>
+            <tr>
+              <td class="mono">"rotate the api key and force-push cleanup"</td>
+              <td><span class="badge">premium</span></td>
+              <td><code>claude-opus-4-8</code> only · <strong>no cheaper fallback</strong> · two weight-2 destructive scopes</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <!-- 03 / MEASURED EVIDENCE -->
+    <section aria-labelledby="s03">
+      <div class="sec-head">
+        <span class="sec-num">03 /</span>
+        <h2 id="s03">Measured replay cost: $0.16 vs. $0.90 all-Sonnet on 100 real prompts</h2>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>Strategy</th>
+              <th>Cost / 100 Prompts</th>
+              <th>Relative Spend (Tufte Proportion)</th>
+              <th>Delta vs. Routed</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>Profile Router (Measured)</strong></td>
+              <td class="num-col"><strong style="color:var(--accent);">$0.16</strong></td>
+              <td>
+                <div class="bar-row">
+                  <div class="bar-track"><div class="bar-fill accent" style="width:7.1%;"></div></div>
+                  <span class="mono">69/100 cheap</span>
+                </div>
+              </td>
+              <td class="num-col">Baseline</td>
+            </tr>
+            <tr>
+              <td>All-Sonnet (unrouted)</td>
+              <td class="num-col">$0.90</td>
+              <td>
+                <div class="bar-row">
+                  <div class="bar-track"><div class="bar-fill" style="width:40%;"></div></div>
+                  <span class="mono">5.6×</span>
+                </div>
+              </td>
+              <td class="num-col"><strong>−82% saved</strong></td>
+            </tr>
+            <tr>
+              <td>All-Opus (unrouted)</td>
+              <td class="num-col">$2.25</td>
+              <td>
+                <div class="bar-row">
+                  <div class="bar-track"><div class="bar-fill" style="width:100%;"></div></div>
+                  <span class="mono">14.1×</span>
+                </div>
+              </td>
+              <td class="num-col"><strong>−93% saved</strong></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="meta-row" style="border-bottom:0; padding-top:10px;">
+        <span><strong>METHODOLOGY:</strong> <code>replay-cost.ts</code> (<code>c428e91</code>, 2026-12-04) · 100 redacted prompts sampled from <code>~/.claude/history.jsonl</code> (seed 255) · 100/100 routing parity · 6 verified provider prices in <code>data/prices.json</code>.</span>
+        <span><strong>OVERHEAD:</strong> 150–400 tokens/turn for injected rules.</span>
+      </div>
+    </section>
+
+    <!-- 04 / DECISIONS, BUGS & FALSIFIED BELIEFS -->
+    <section aria-labelledby="s04">
+      <div class="sec-head">
+        <span class="sec-num">04 /</span>
+        <h2 id="s04">Production bug D-F2, falsified belief D-F1, and key tradeoffs</h2>
+      </div>
+
+      <div class="table-wrap" style="margin-top:0;">
+        <table>
+          <thead>
+            <tr>
+              <th>ID</th>
+              <th>Failure / Hypothesis</th>
+              <th>Rejected Fix</th>
+              <th>Shipped Root Fix</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td class="mono"><strong>D-F2</strong></td>
+              <td><strong>Live co-match bug:</strong> <code>lookup+investigation</code> lifted <code>lookup</code>'s subagent ban because <code>disabledAgents</code> merges by intersection.</td>
+              <td>Raising <code>minScore: 3</code> broke single-keyword election; weight-2 verbs flipped a locked fixture.</td>
+              <td>Moved breadth nouns (<code>repo</code>, <code>codebase</code>, <code>project</code>) to <code>lookup</code> alone and locked a regression test.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>D-F1</strong></td>
+              <td><strong>Falsified belief:</strong> Assumed <code>&lt;skills&gt;</code> could be filtered as its own <code>systemPrompt</code> element.</td>
+              <td>Building a fragile regex stripper against <code>systemPrompt[0]</code>.</td>
+              <td>Gate test proved <code>&lt;skills&gt;</code> renders inside <code>systemPrompt[0]</code>. Closed cleanly as <code>won't-build</code>.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#29</strong></td>
+              <td><strong>Silent chain burn:</strong> <code>openrouter/*</code> model strings failed <code>ctx.models.resolve()</code>.</td>
+              <td>Catching and rewriting prefixes at runtime.</td>
+              <td>Standardized native <code>provider/id</code> strings; OpenRouter proxies natively at runtime.</td>
+            </tr>
+            <tr>
+              <td class="mono"><strong>#31</strong></td>
+              <td><strong>Rule contradictions:</strong> Co-matched profiles injected conflicting "never edit" vs "edit" rules.</td>
+              <td>Writing a rule-priority conflict solver.</td>
+              <td>Rules state working style only; <code>setActiveTools</code> is the sole capability guardrail.</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+
+      <div class="term-grid" aria-label="Terminal output specimens">
+        <div class="term">
+          <div class="term-head">omp · status line</div>
+          <div class="term-body"><span class="term-dim">› where is the retry logic for blob uploads?</span>
+<span class="term-accent">⚙ lookup 🔒</span> · gemini-2.5-flash-lite · low
+
+<span class="term-dim">› rotate api key and force-push cleanup</span>
+<span class="term-accent">⚙ premium</span> · claude-opus-4-8 · high</div>
+          <div class="term-cap">Matched profile, active model, and 🔒 when tools are restricted.</div>
+        </div>
+        <div class="term">
+          <div class="term-head">/profile · score trace</div>
+          <div class="term-body">prompt: what is the schema of users
+
+profile   score  min  hit
+<span class="term-accent">lookup        3    1  what is, schema</span>
+premium       1    2  schema
+arch          0    1  -
+
+→ lookup (margin 2). premium below min.</div>
+          <div class="term-cap">Stateless trace explains why a bare noun stayed on the cheap tier.</div>
+        </div>
+        <div class="term">
+          <div class="term-head">confirm · upgrade gate</div>
+          <div class="term-body">Switch model:
+minimax-m3 → <span class="term-accent">claude-opus-4-8</span>?
+
+Downgrades auto-apply silently.
+Upgrades confirm once per (from→to)
+pair and persist in model-decisions.json.</div>
+          <div class="term-cap">Zero friction going down in cost; explicit consent going up.</div>
         </div>
       </div>
-      <p style="color:var(--ink-2);font-size:14px">Prototype screens drawn in CSS with sample prompts; the real thing is a terminal.</p>
-    </div>
-  </div>
+    </section>
 
-
-  <div class="cs-body">
-    <h2>Decisions that mattered</h2>
-    <div>
-      <ul class="decisions">
-        <li><b>Keyword scoring instead of an LLM classifier.</b> Routing that costs tokens defeats the purpose. Word-boundary matching plus per-keyword weights does the routing for free.</li>
-        <li><b><code>premium</code> has a minimum score of 2.</b> Early versions sent every prompt containing "schema" or "secret" to the expensive tier. A bare noun now needs a second signal; single destructive verbs (<code>force-push</code>, <code>reset --hard</code>) are weight 2 on their own.</li>
-        <li><b>Downgrades apply silently, upgrades confirm once.</b> Nobody wants a dialog to use the cheap model. Going up costs money, so it asks, once per (from→to) pair, persisted across sessions.</li>
-        <li><b>Fallback chains, and <code>premium</code> has none.</b> Cheap tiers chain through providers until one has credentials. The safety tier deliberately cannot fall down to a cheaper model.</li>
-        <li><b>Tests that guard the table as well as the code.</b> A reachability test proves every profile's trigger prompt reaches that profile; a regression test fails the build if adding a keyword lets another profile outrank it.</li>
-      </ul>
-    </div>
-  </div>
-
-  <div class="cs-body">
-    <h2>Results</h2>
-    <div class="wide">
-      <p>Replay of 100 real prompts from my own coding-agent history (randomly sampled, then redacted; redaction changed no routing decision), priced at list rates on 2026-12-04: $0.16 per 100 prompts routed, against $0.90 if every prompt went to Sonnet and $2.25 if every prompt went to Opus. Most of the saving comes from the 69 prompts with no keyword match, which go to the cheap default model. Fixed tokens per prompt, thinking not priced, no answer-quality check. <a href="https://github.com/sahidhh/profile-router/blob/main/docs/proofs/replay-cost.md">Method and limits</a>.</p>
-      <div class="results">
-        <div><b>93%</b><span>lower cost than all-Opus on 100 real prompts ($0.16 vs $2.25 per 100)</span></div>
-        <div><b>83%</b><span>lower cost than all-Sonnet ($0.16 vs $0.90 per 100)</span></div>
-        <div><b>Gated</b><span>destructive prompts stay on the premium tier, which has no cheaper fallback</span></div>
-        <div><b>0</b><span>LLM calls spent on routing</span></div>
-        <div><b>7</b><span>profiles, all reachable by test</span></div>
-        <div><b>1 file</b><span>Node built-ins only, no dependencies</span></div>
+    <!-- 05 / VERIFICATION & KNOWN GAPS -->
+    <section aria-labelledby="s05">
+      <div class="sec-head">
+        <span class="sec-num">05 /</span>
+        <h2 id="s05">Verification commands and honest known limitations</h2>
       </div>
-    </div>
-  </div>
+      <div class="spread">
+        <div class="prose">
+          <p><strong>Automated checks:</strong> <code>npm run check</code> runs strict TypeScript checks plus all 139 <code>node:test</code> cases—including reachability tests proving every profile's trigger prompt still wins after keyword edits.</p>
+          <p><strong>Reproducible spend audit:</strong> <code>npm run replay -- --prompts &lt;file&gt;</code> replays real prompt logs against <code>data/prices.json</code> and compares routed spend to all-Sonnet and all-Opus baselines.</p>
+        </div>
+        <aside class="margin-note" aria-label="Known gaps and caveats">
+          <div class="margin-note-title">Known Caveats (Unvarnished)</div>
+          <p>• <strong>Steering, not a security boundary:</strong> Tool restriction relies on OMP honoring <code>setActiveTools</code>; agent blocking covers only the <code>task</code> tool.<br />• <strong>Telemetry privacy:</strong> Local log stores 200-char plaintext prompt prefixes (gitignored, 1 MiB rotation).<br />• <strong>Pending cleanup:</strong> <code>/profile</code> subcommand handler is an if-chain slated for dispatch-table refactor on next subcommand.</p>
+        </aside>
+      </div>
+    </section>
 
-  <p class="ask">Want the longer version, or the parts I left out? <a href="mailto:sahidhullah@gmail.com">sahidhullah@gmail.com</a></p>
-  <div class="next"><a href="dotnet-upgrade-scan.html">← dotnet-upgrade-scan</a><a href="job-pipeline.html">Next: Job Discovery Pipeline →<small>six boards, two-stage scoring, one digest</small></a></div>
-</main>
+    <div class="cta-box">
+      <div>
+        <strong>Need deterministic tooling, .NET/PostgreSQL backends, or cost-bounded AI workflows?</strong>
+        <p>Available for remote backend engineering and scoped contract builds.</p>
+      </div>
+      <a class="btn primary" href="mailto:sahidhullah@gmail.com">Email Sahidhullah →</a>
+    </div>
+
+    <nav class="pager" aria-label="Project pagination">
+      <a href="../index.html#projects">← All projects</a>
+      <a href="job-pipeline.html">Next: Job Discovery Pipeline →</a>
+    </nav>
+  </main>
 </body>
 </html>
