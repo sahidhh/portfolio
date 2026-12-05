@@ -5,11 +5,11 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>Job Discovery Pipeline | Sahidhullah H</title>
 <meta name="description" content="Case study: six job boards, two-stage scoring, one Telegram digest, at-most-once delivery.">
-<link rel="canonical" href="https://sahidhh.github.io/portfolio/projects/job-pipeline.html">
+<link rel="canonical" href="https://sahidhdev.com/portfolio/projects/job-pipeline.html">
 <meta property="og:type" content="website">
 <meta property="og:title" content="Job Discovery Pipeline | Sahidhullah H">
 <meta property="og:description" content="Case study: six job boards, two-stage scoring, one Telegram digest, at-most-once delivery.">
-<meta property="og:url" content="https://sahidhh.github.io/portfolio/projects/job-pipeline.html">
+<meta property="og:url" content="https://sahidhdev.com/portfolio/projects/job-pipeline.html">
 <meta name="twitter:card" content="summary">
 <meta name="theme-color" content="#0c111c">
 <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c111c%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e6b96a%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
@@ -17,6 +17,7 @@
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="../styles.css">
+<script src="../theme.js"></script>
 <script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
 <script>mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{background:"transparent",primaryColor:"#1a2130",primaryTextColor:"#f3f5f9",primaryBorderColor:"#3a4a66",lineColor:"#9aa4b5",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
 </head>
@@ -128,11 +129,22 @@ flowchart LR
   <div class="cs-body">
     <h2>Results</h2>
     <div class="wide">
+      <p>Measured on the live database (2026-12-04): the keyword gate keeps 276 of 1,365 scored jobs (20.2%) away from the LLM, and none of 15 sampled skipped jobs was relevant in a blind review. The same review found the alert threshold too strict: 12 of 15 jobs just below it were relevant. <a href="https://github.com/sahidhh/job-scraper/blob/main/docs/proofs/gate-metrics.md">Method and limits</a>.</p>
       <div class="results">
+        <div><b>20.2%</b><span>of LLM calls skipped by the keyword gate (276 of 1,365 jobs)</span></div>
+        <div><b>0 of 15</b><span>sampled skipped jobs judged relevant in a blind review</span></div>
         <div><b>2×/day</b><span>fully unattended runs</span></div>
         <div><b>6</b><span>sources normalized into one schema</span></div>
         <div><b>7</b><span>GitHub Actions workflows: scrape, rescore, migrate, validate, verify, maintenance, CI</span></div>
       </div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>Why not replace it?</h2>
+    <div>
+      <p>Before expanding the scraper, I cloned a 76k-star Claude Code job-search agent and ran it on a fake CV. A scan of 94 sources found 2,758 new jobs in 73 s at 0 tokens, but only ~30 were India/remote backend roles; one deep evaluation took 130 s and ~$0.64 list-equivalent.</p>
+      <p><b>Verdict: keep the scraper, adopt parts.</b> Adding deep eval for top matches, liveness checks, more ATS providers and repost detection takes ~10–14 h vs. 25–35 h to replace—without losing unattended Telegram delivery.</p>
     </div>
   </div>
 

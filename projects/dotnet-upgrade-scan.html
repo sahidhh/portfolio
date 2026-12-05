@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>dotnet-upgrade-scan | Sahidhullah H</title>
+<meta name="description" content="Case study: a file-only scanner that shows what blocks a .NET repo from moving to .NET 10. 134 of 157 projects in 20 OSS repos still target an out-of-support .NET version.">
+<link rel="canonical" href="https://sahidhdev.com/portfolio/projects/dotnet-upgrade-scan.html">
+<meta property="og:type" content="website">
+<meta property="og:title" content="dotnet-upgrade-scan | Sahidhullah H">
+<meta property="og:description" content="Case study: a file-only scanner that shows what blocks a .NET repo from moving to .NET 10. 134 of 157 projects in 20 OSS repos still target an out-of-support .NET version.">
+<meta property="og:url" content="https://sahidhdev.com/portfolio/projects/dotnet-upgrade-scan.html">
+<meta name="twitter:card" content="summary">
+<meta name="theme-color" content="#0c111c">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 rx=%2222%22 fill=%22%230c111c%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23e6b96a%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=JetBrains+Mono:wght@400;500&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="../styles.css">
+<script src="../theme.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/mermaid/11.15.0/mermaid.min.js"></script>
+<script>mermaid.initialize({startOnLoad:true,theme:"dark",themeVariables:{background:"transparent",primaryColor:"#1a2130",primaryTextColor:"#f3f5f9",primaryBorderColor:"#3a4a66",lineColor:"#9aa4b5",fontFamily:"Inter, sans-serif"},flowchart:{htmlLabels:true,curve:"basis"}});</script>
+</head>
+<body>
+<div class="grain" aria-hidden="true"></div>
+<a class="skip" href="#main">Skip to content</a>
+<main class="cs" id="main">
+  <p class="crumb"><a href="../index.html#projects">← Sahidhullah H · Projects</a></p>
+  <div class="cs-head">
+    <div>
+      <h1>dotnet-upgrade-scan: what stands between a repo and .NET 10</h1>
+      <p class="sub">134 of 157 projects in 20 OSS repos still target an out-of-support .NET version. A scanner that reads project files, global.json and Dockerfiles, and lists the upgrade scope and the blockers.</p>
+    </div>
+    <div class="meta">
+      <div><b>Role</b> <span>Solo: design, code, tests, docs</span></div>
+      <div><b>Stack</b> <span>C#, .NET 10, xUnit, dotnet tool</span></div>
+      <div><b>Size</b> <span>5 built-in rules in 1 JSON file</span></div>
+      <div><a href="https://github.com/sahidhh/dotnet-upgrade-scan" target="_blank" rel="noopener">Source</a></div>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>Why I built it</h2>
+    <div>
+      <p>Support for .NET 8 and .NET 9 ended in November 2026. A team that wants to move to .NET 10 first needs to know two things: how many projects must change, and what will stop the build.</p>
+      <p>Both answers sit in files: project files, <code>Directory.Build.props</code>, <code>global.json</code> and Dockerfiles. I wanted a tool that reads those files and gives a report in seconds, without building the code.</p>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>The problem</h2>
+    <div>
+      <p>The target framework is rarely written in the project file itself. It often comes from a <code>$(Property)</code> set in a props file higher up the tree. A <code>global.json</code> can pin an SDK that cannot build <code>net10.0</code> at all. A plain text search for <code>net8.0</code> finds neither case.</p>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>How it works</h2>
+    <div class="wide">
+      <pre class="mermaid">
+flowchart LR
+  W[walk repo] --> R[read files\ncsproj / fsproj\nDirectory.Build.props chain\nglobal.json\nDockerfiles\ncentral package versions]
+  R --> E[rule engine]
+  RJ[(rules.json\nevery rule has a source URL)] --> E
+  E --> F[findings\nblocker / warn / info]
+  F --> S[scan\njson or md\n--fail-on blocker for CI]
+  F --> B[batch\none row per repo]
+      </pre>
+      <p style="max-width:66ch">The scanner reads <code>TargetFramework</code> and <code>TargetFrameworks</code> from every project file. It resolves <code>$(Prop)</code> references through each <code>Directory.Build.props</code> from the scan root down to the project. It reads the SDK pin and <code>rollForward</code> from <code>global.json</code>. It reads <code>FROM</code> lines in Dockerfiles, including <code>--platform</code> and <code>ARG</code>-based tags. It never builds the code and never uses the network.</p>
+      <p style="max-width:66ch"><code>scan</code> checks one repo and can exit with code 1 when it finds a blocker, so a CI job can fail on it. <code>batch</code> scans a folder of repos and writes one row per repo.</p>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>Decisions that mattered</h2>
+    <div>
+      <ul class="decisions">
+        <li><b>Rules are data, and each rule needs a source.</b> The rules live in <code>rules.json</code>. A rule with a missing field, an unknown field, or a <code>source</code> that is not an https URL does not load. Every finding can point to the documentation behind it.</li>
+        <li><b><code>SDK-PINNED</code> is a blocker only when <code>rollForward</code> cannot reach a new major version.</b> A <code>global.json</code> with no <code>rollForward</code> means <code>latestPatch</code>, so a pin to an 8.x SDK blocks <code>net10.0</code>. With <code>latestMajor</code> the pin is only a warning.</li>
+        <li><b>A project that already targets net10 gets <code>TFM-ALSO-OLD</code> (info), not <code>TFM-OLD</code> (warn).</b> That project is partly upgraded. A warning for it would send the reader to the wrong place.</li>
+        <li><b>File system only, no network.</b> No NuGet lookups and no MSBuild run. A scan is fast and gives the same result every time. The cost is that it does not evaluate <code>Condition</code> attributes, and the README lists this limit.</li>
+        <li><b>Findings and projects are counted separately.</b> One <code>global.json</code> can block every project under it. In the batch, 5 blocker findings affect 31 projects. A project with <code>net8.0;net9.0</code> gives two warn findings but counts once.</li>
+      </ul>
+    </div>
+  </div>
+
+  <div class="cs-body">
+    <h2>Results</h2>
+    <div class="wide">
+      <div class="results">
+        <div><b>134 / 157</b><span>projects on an out-of-support target, in 20 OSS repos</span></div>
+        <div><b>31</b><span>projects under a global.json that blocks net10</span></div>
+        <div><b>122</b><span>tests, all passing</span></div>
+        <div><b>0</b><span>network calls</span></div>
+      </div>
+      <p style="max-width:66ch">I picked the 20 repos because they target net8 or net9. This is a selection, not a statistic about all .NET repos. All 20 had an old target by construction, so the repo-level figure means nothing; the project-level numbers are the measurement. The sample is hand-picked, not random. The repo list and the method are in <a href="https://github.com/sahidhh/dotnet-upgrade-scan/blob/main/docs/batch-2026-12.md" target="_blank" rel="noopener">docs/batch-2026-12.md</a>.</p>
+      <p style="max-width:66ch"><b>The first run found 5 counting bugs in my scanner.</b> Property-based target frameworks went unresolved. Short forms such as <code>net8</code> did not match. <code>net5.0</code> to <code>net7.0</code> were not flagged. Partly upgraded projects were counted wrongly. Findings and projects were mixed in one count. I fixed each bug test-first in its own commit. Pomelo went from 1 of 8 old-target projects to 8 of 8, and the total went from 118 to 134.</p>
+    </div>
+  </div>
+
+  <p class="ask">Want the longer version, or the parts I left out? <a href="mailto:sahidhullah@gmail.com">sahidhullah@gmail.com</a></p>
+  <div class="next"><a href="../index.html#projects">← All projects</a><a href="profile-router.html">Next: Profile Router →<small>route each prompt, no LLM in the classifier</small></a></div>
+</main>
+</body>
+</html>
