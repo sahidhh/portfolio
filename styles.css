@@ -9,6 +9,7 @@
   --line: #D4D1C7;
   --line-strong: #111214;
   --accent: #C93B10;
+  --on-accent: #FFFFFF;
   --accent-bg: #FDEEE8;
   --ok: #13663A;
   --ok-bg: #EBF7F0;
@@ -33,6 +34,7 @@
   --line: #2C303A;
   --line-strong: #555C6E;
   --accent: #FF6B3D;
+  --on-accent: #0D0E10;
   --accent-bg: #2A1914;
   --ok: #4ADE80;
   --ok-bg: #12261A;
@@ -56,6 +58,7 @@
     --line: #2C303A;
     --line-strong: #555C6E;
     --accent: #FF6B3D;
+    --on-accent: #0D0E10;
     --accent-bg: #2A1914;
     --ok: #4ADE80;
     --ok-bg: #12261A;
@@ -137,7 +140,7 @@ code {
 .theme-toggle:hover {
   background: var(--accent);
   border-color: var(--accent);
-  color: #FFFFFF;
+  color: var(--on-accent);
 }
 .brand {
   font-weight: 700;
@@ -226,7 +229,7 @@ h1 {
   color: var(--ink);
 }
 .btn.primary { background: var(--btn-pri-bg); color: var(--btn-pri-ink); }
-.btn:hover { background: var(--accent); border-color: var(--accent); color: #FFFFFF; }
+.btn:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 
 /* Interactive Figure Frame (Hairline + Anatomy) */
 .instrument-frame {
@@ -617,7 +620,7 @@ footer, .pager {
   margin-right: 12px; padding: 4px 10px; border: 1px solid var(--line-strong); text-decoration: none;
 }
 .cs-head .meta a.live { background: var(--btn-pri-bg); color: var(--btn-pri-ink); }
-.cs-head .meta a:hover { background: var(--accent); border-color: var(--accent); color: #fff; }
+.cs-head .meta a:hover { background: var(--accent); border-color: var(--accent); color: var(--on-accent); }
 .cs-body {
   display: grid; grid-template-columns: 200px minmax(0, 1fr); gap: 24px;
   padding: 28px 0; border-bottom: 1px solid var(--line);
