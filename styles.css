@@ -787,3 +787,7 @@ footer, .pager {
 .mirror-only { display: none; }
 .mirror .mirror-only { display: inline; }
 .mirror .cf-only { display: none !important; }
+
+/* logo mark in the masthead (replaces .brand-dot) */
+.brand-logo { width: 20px; height: 20px; display: block; }
+:root[data-theme="dark"] .brand-logo { outline: 1px solid var(--line-strong); }
