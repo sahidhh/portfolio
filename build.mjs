@@ -6,7 +6,7 @@ const out = "dist/portfolio";
 rmSync("dist", { recursive: true, force: true });
 mkdirSync(`${out}/resume`, { recursive: true });
 
-for (const p of ["index.html", "styles.css", "theme.js", "figures", "projects"]) {
+for (const p of ["index.html", "styles.css", "theme.js", "logo.svg", "og.png", "figures", "projects"]) {
   cpSync(p, `${out}/${p}`, { recursive: true });
 }
 // sahidhdev.com shows the contract packages and prices. The github.io mirror

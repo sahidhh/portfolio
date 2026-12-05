@@ -1,0 +1,49 @@
+<!doctype html>
+<!-- Source for og.png (1200x630 social preview). Render: see build notes in og/README.md -->
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<style>
+  * { box-sizing: border-box; margin: 0; }
+  html, body { width: 1200px; height: 630px; }
+  body {
+    background: #F6F5F0; color: #111214; font-family: Inter, sans-serif;
+    display: grid; grid-template-rows: 64px 1fr 150px; border-left: 16px solid #C93B10;
+  }
+  .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
+  .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 56px; border-bottom: 2px solid #111214; font-size: 18px; font-weight: 600; }
+  .bar .dim { color: #4A4E57; }
+  .hero { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; padding: 0 56px; }
+  .hero svg { width: 200px; height: 200px; display: block; }
+  h1 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
+  .role { margin-top: 18px; font-size: 32px; font-weight: 500; color: #4A4E57; }
+  .role b { color: #111214; font-weight: 700; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid #111214; }
+  .cell { padding: 24px 56px 0; border-right: 1px solid #D4D1C7; }
+  .cell:last-child { border-right: 0; }
+  .val { font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
+  .val.accent { color: #C93B10; }
+  .sub { margin-top: 8px; font-size: 17px; color: #4A4E57; line-height: 1.3; }
+</style>
+</head>
+<body>
+  <div class="bar mono"><span>sahidhdev.com/portfolio</span><span class="dim">Remote · Contract · IST</span></div>
+  <div class="hero">
+    <svg viewBox="0 0 64 64" aria-hidden="true">
+      <rect width="64" height="64" fill="#111214"/>
+      <path fill="#F6F5F0" d="M12 12h29v7H19v9h22v24H12v-7h22v-10H12z"/>
+      <rect x="45" y="45" width="7" height="7" fill="#C93B10"/>
+    </svg>
+    <div>
+      <h1>Sahidhullah H</h1>
+      <p class="role">Backend engineer · <b>.NET · PostgreSQL · Python</b></p>
+    </div>
+  </div>
+  <div class="proof">
+    <div class="cell"><div class="val accent">134 / 157</div><div class="sub">.NET projects on out-of-support runtimes, 20 OSS repos</div></div>
+    <div class="cell"><div class="val">$0.16 / 100</div><div class="sub">prompts routed vs $0.90 all&#8209;Sonnet (−83%)</div></div>
+    <div class="cell"><div class="val">1,260 tests</div><div class="sub">scheduled scraper &amp; digest suite, CI green</div></div>
+  </div>
+</body>
+</html>
