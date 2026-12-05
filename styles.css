@@ -782,3 +782,8 @@ footer, .pager {
   .instrument-embed.hairline { height: 520px; }
   .instrument-embed.anatomy { height: 640px; }
 }
+
+/* github.io mirror hides contract packages + prices; build.mjs drops .mirror for sahidhdev.com */
+.mirror-only { display: none; }
+.mirror .mirror-only { display: inline; }
+.mirror .cf-only { display: none !important; }
