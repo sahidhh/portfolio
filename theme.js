@@ -12,6 +12,7 @@
     var frame = document.querySelector('iframe.instrument-embed.hairline');
     if (frame) {
       var target = 'figures/hairline-tier-bank.html?play=1&theme=' + t;
+      // src is not in the markup: set it once here, so the frame loads once with the right theme
       if (frame.getAttribute('src') !== target) frame.setAttribute('src', target);
     }
     var bench = document.querySelector('.instrument-bar a[href*="hairline-tier-bank"]');

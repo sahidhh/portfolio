@@ -53,7 +53,7 @@
 <main>
   <div class="plate">
     <span class="tag" id="name"></span>
-    <span class="tag" id="read"></span>
+    <span class="tag" id="read" aria-live="polite"></span>
     <div id="stage"></div>
   </div>
   <div class="controls">
@@ -1032,6 +1032,19 @@ function mount({ stage, svg, read }, value) {
   }
 
   bag.add(pointer(stage, { move: (p) => setActive(hit(p)), leave: () => setActive(-1) }));
+  /* keyboard: arrows step through the tiers, Home/End jump, Escape rests */
+  stage.tabIndex = 0;
+  stage.setAttribute("aria-label", stage.getAttribute("aria-label") + " Use the arrow keys to select a tier.");
+  const onKey = (e) => {
+    const last = plates.length - 1, cur = act < 0 ? -1 : act;
+    const next = { ArrowRight: Math.min(cur + 1, last), ArrowDown: Math.min(cur + 1, last),
+      ArrowLeft: Math.max(cur - 1, 0), ArrowUp: Math.max(cur - 1, 0), Home: 0, End: last, Escape: -1 }[e.key];
+    if (next === undefined) return;
+    e.preventDefault();
+    setActive(next);
+  };
+  stage.addEventListener("keydown", onKey);
+  bag.add(() => stage.removeEventListener("keydown", onKey));
   bag.add(() => svg.replaceChildren());
   read.textContent = "rest";
   plates.forEach((pl, i) => draw(i, REST, 0));

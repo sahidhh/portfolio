@@ -5,7 +5,7 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Profile Router — Case Study | Sahidhullah H</title>
   <meta name="description" content="Profile Router priced replay drops to $0.16 vs $0.90 all-Sonnet (-83%) per 100 real prompts (commit c428e91) with zero LLM calls in the classifier." />
-  <link rel="canonical" href="https://sahidhdev.com/portfolio/projects/profile-router.html" />
+  <link rel="canonical" href="https://sahidhdev.com/portfolio/projects/profile-router" />
   <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><rect width=%22100%22 height=%22100%22 fill=%22%23111214%22/><text x=%2250%22 y=%2270%22 font-size=%2258%22 text-anchor=%22middle%22 fill=%22%23C93B10%22 font-family=%22Inter,Segoe UI,sans-serif%22 font-weight=%22700%22>S</text></svg>" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -160,7 +160,7 @@
       <!-- Interactive Keyword-Scoring & Merge Simulator -->
       <div class="figure" id="router-sim">
         <div class="figure-bar">
-          <span>FIG 02 · LIVE CLASSIFIER SIMULATOR (MIRRORS <code>bundles.json</code> SCORING RULES)</span>
+          <span>FIG 02 · LIVE CLASSIFIER SIMULATOR (SIMPLIFIED FROM <code>bundles.json</code> SCORING RULES)</span>
           <span id="sim-status" style="color:var(--accent);font-weight:600;">⚙ lookup 🔒 · 0 LLM calls</span>
         </div>
         <div style="padding:16px; display:grid; gap:14px;">
@@ -187,6 +187,10 @@
               kw: ["schema", "migration", "secret", "credential"], scopes: ["api key", "force-push", "reset --hard", "branch deletion"] },
             { name: "architecture", min: 1, model: "deepseek-v4-pro → Sonnet", thinking: "high", tools: "read-only + lsp, ast_grep 🔒", subagents: "allowed",
               kw: ["design", "redesign", "architecture"], scopes: ["cross-cutting"] },
+            { name: "review", min: 1, model: "deepseek-v4-pro → Sonnet", thinking: "high", tools: "read-only + lsp, ast_grep 🔒", subagents: "allowed",
+              kw: ["review", "audit", "pre-merge", "code review", "findings"], scopes: [] },
+            { name: "hotfix", min: 1, model: "deepseek-v4-flash → gemini-2.5-flash-lite → Sonnet", thinking: "low", tools: "read, edit, bash", subagents: "blocked",
+              kw: ["hotfix", "quick fix", "urgent fix", "patch now"], scopes: [], ex: ["schema", "secret", "migration", "credential"] },
             { name: "investigation", min: 1, model: "minimax-m3 → Sonnet", thinking: "medium", tools: "read, lsp, ast_grep, bash", subagents: "allowed",
               kw: ["debug", "trace", "reproduce"], scopes: ["root cause"] },
             { name: "implementation", min: 1, model: "minimax-m3 → Sonnet", thinking: "medium", tools: "full write + lsp, ast_grep", subagents: "allowed",
@@ -207,7 +211,9 @@
               var hits = [], score = 0;
               p.kw.forEach(function (k) { if (hasWord(text, k)) { score += 1; hits.push(k + "(+1)"); } });
               p.scopes.forEach(function (s) { if (hasWord(text, s)) { score += 2; hits.push(s + "(+2)"); } });
-              return { p: p, score: score, hits: hits, qualified: score >= p.min };
+              var blocked = (p.ex || []).some(function (x) { return hasWord(text, x); });
+              if (blocked) hits.push("excluded");
+              return { p: p, score: score, hits: hits, qualified: !blocked && score >= p.min };
             });
             var qualified = rows.filter(function (r) { return r.qualified; }).sort(function (a, b) { return b.score - a.score; });
             var win = qualified[0] ? qualified[0].p : {
