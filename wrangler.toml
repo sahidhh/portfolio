@@ -1,10 +1,11 @@
 # Cloudflare Worker (static assets only) for https://sahidhdev.com/portfolio/
 # Build first: npm run build  (copies the site into dist/portfolio/)
 name = "portfolio"
+account_id = "f4c39ca5b92a1b94181acc9dc0203541"  # account that owns the sahidhdev.com zone
 compatibility_date = "2026-12-01"
 workers_dev = false
 preview_urls = false
-routes = [{ pattern = "sahidhdev.com", custom_domain = true }]
+routes = [{ pattern = "sahidhdev.com", zone_name = "sahidhdev.com", custom_domain = true }]
 
 [assets]
 directory = "./dist"
