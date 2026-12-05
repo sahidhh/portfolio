@@ -3,46 +3,61 @@
 <html lang="en">
 <head>
 <meta charset="utf-8">
-<link href="https://fonts.googleapis.com/css2?family=Inter:wght@500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;700&family=JetBrains+Mono:wght@500;600&display=swap" rel="stylesheet">
 <style>
+  /* 64px side margins; mark sits on its 16-unit construction grid */
   * { box-sizing: border-box; margin: 0; }
-  html, body { width: 1200px; height: 630px; }
+  html, body { width: 1200px; height: 630px; overflow: hidden; }
   body {
     background: #F6F5F0; color: #111214; font-family: Inter, sans-serif;
-    display: grid; grid-template-rows: 64px 1fr 150px; border-left: 16px solid #C93B10;
+    display: grid; grid-template-rows: 72px 1fr 144px; padding: 0 64px 36px;
   }
   .mono { font-family: 'JetBrains Mono', monospace; letter-spacing: .06em; text-transform: uppercase; }
-  .bar { display: flex; justify-content: space-between; align-items: center; padding: 0 56px; border-bottom: 2px solid #111214; font-size: 18px; font-weight: 600; }
-  .bar .dim { color: #4A4E57; }
-  .hero { display: grid; grid-template-columns: 200px 1fr; gap: 48px; align-items: center; padding: 0 56px; }
-  .hero svg { width: 200px; height: 200px; display: block; }
-  h1 { font-size: 76px; font-weight: 700; letter-spacing: -0.03em; line-height: 1; }
-  .role { margin-top: 18px; font-size: 32px; font-weight: 500; color: #4A4E57; }
+  .bar { display: flex; justify-content: space-between; align-items: center; border-bottom: 1px solid #111214; font-size: 17px; font-weight: 600; }
+  .bar .dim { color: #4A4E57; font-weight: 500; }
+  .hero { display: grid; grid-template-columns: 1fr 304px; column-gap: 64px; align-items: center; }
+  .label { font-size: 17px; font-weight: 600; color: #4A4E57; }
+  h1 { margin-top: 20px; font-size: 104px; font-weight: 700; letter-spacing: -0.04em; line-height: .92; }
+  .role { margin-top: 28px; font-size: 34px; font-weight: 500; line-height: 1.2; letter-spacing: -0.01em; color: #4A4E57; }
   .role b { color: #111214; font-weight: 700; }
-  .proof { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 2px solid #111214; }
-  .cell { padding: 24px 56px 0; border-right: 1px solid #D4D1C7; }
-  .cell:last-child { border-right: 0; }
-  .val { font-family: 'JetBrains Mono', monospace; font-size: 40px; font-weight: 600; letter-spacing: -0.02em; }
-  .val.accent { color: #C93B10; }
-  .sub { margin-top: 8px; font-size: 17px; color: #4A4E57; line-height: 1.3; }
+  .plate { position: relative; width: 304px; height: 304px; }
+  .plate svg { position: absolute; inset: 0; width: 304px; height: 304px; }
+  .proof { display: grid; grid-template-columns: repeat(3, 1fr); border-top: 3px solid #111214; }
+  .cell { padding: 24px 32px 0 0; }
+  .cell + .cell { padding-left: 32px; border-left: 1px solid #D4D1C7; }
+  .val { font-family: 'JetBrains Mono', monospace; font-size: 44px; font-weight: 600; letter-spacing: -0.03em; line-height: 1; }
+  .sub { margin-top: 12px; font-size: 18px; line-height: 1.3; color: #4A4E57; }
 </style>
 </head>
 <body>
-  <div class="bar mono"><span>sahidhdev.com/portfolio</span><span class="dim">Remote · Contract · IST</span></div>
+  <div class="bar mono"><span>sahidhdev.com/portfolio</span><span class="dim">Remote contract&nbsp;&nbsp;/&nbsp;&nbsp;Chennai, IST</span></div>
   <div class="hero">
-    <svg viewBox="0 0 64 64" aria-hidden="true">
-      <rect width="64" height="64" fill="#111214"/>
-      <path fill="#F6F5F0" d="M12 12h29v7H19v9h22v24H12v-7h22v-10H12z"/>
-      <rect x="45" y="45" width="7" height="7" fill="#C93B10"/>
-    </svg>
     <div>
+      <p class="label mono">Backend engineer</p>
       <h1>Sahidhullah H</h1>
-      <p class="role">Backend engineer · <b>.NET · PostgreSQL · Python</b></p>
+      <p class="role">Services and data work in<br><b>.NET, PostgreSQL and Python.</b></p>
+    </div>
+    <div class="plate">
+      <!-- the mark drawn on its own 16-unit construction grid (1 unit = 1px at 16px favicon size) -->
+      <svg viewBox="-8 -8 80 80" aria-hidden="true">
+        <g stroke="#D4D1C7" stroke-width=".25" fill="none">
+          <path d="M-8 0H72M-8 64H72M0 -8V72M64 -8V72"/>
+          <path d="M-4 10H68M-4 54H68M10 -4V68M54 -4V68" stroke="#BDB9AD"/>
+        </g>
+        <rect width="64" height="64" fill="#111214"/>
+        <g stroke="#2C303A" stroke-width=".25">
+          <path d="M0 4H64M0 8H64M0 12H64M0 16H64M0 20H64M0 24H64M0 28H64M0 32H64M0 36H64M0 40H64M0 44H64M0 48H64M0 52H64M0 56H64M0 60H64"/>
+          <path d="M4 0V64M8 0V64M12 0V64M16 0V64M20 0V64M24 0V64M28 0V64M32 0V64M36 0V64M40 0V64M44 0V64M48 0V64M52 0V64M56 0V64M60 0V64"/>
+        </g>
+        <path fill="#F6F5F0" d="M17 10h11v8H17v10h11v19l-7 7H10v-8h11V36H10V17z"/>
+        <path fill="#F6F5F0" d="M34 10h7v18h6V10h7v44h-7V36h-6v18h-7z"/>
+        <rect x="28" y="28" width="6" height="8" fill="#C93B10"/>
+      </svg>
     </div>
   </div>
   <div class="proof">
-    <div class="cell"><div class="val accent">134 / 157</div><div class="sub">.NET projects on out-of-support runtimes, 20 OSS repos</div></div>
-    <div class="cell"><div class="val">$0.16 / 100</div><div class="sub">prompts routed vs $0.90 all&#8209;Sonnet (−83%)</div></div>
+    <div class="cell"><div class="val">134 / 157</div><div class="sub">.NET projects on out-of-support runtimes, across 20 OSS repos</div></div>
+    <div class="cell"><div class="val">$0.16 / 100</div><div class="sub">prompts routed, vs $0.90 all&#8209;Sonnet (−83%)</div></div>
     <div class="cell"><div class="val">1,260 tests</div><div class="sub">scheduled scraper &amp; digest suite, CI green</div></div>
   </div>
 </body>
