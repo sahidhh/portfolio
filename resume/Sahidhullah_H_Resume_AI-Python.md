@@ -2,7 +2,7 @@
 
 L2 Software Engineer | Python, .NET | Document pipelines and AI tooling
 
-Chennai, Tamil Nadu, India | +91 9789442466 | sahidhullah@gmail.com
+Chennai, Tamil Nadu, India | sahidhullah@gmail.com
 sahidhh.github.io/portfolio | linkedin.com/in/sahidh-h | github.com/sahidhh
 
 ---

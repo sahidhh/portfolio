@@ -5,6 +5,10 @@
 
 Needs: pip install markdown ; Chrome installed. Or skip this entirely and drop your own
 PDF at resume/Sahidhullah_H_Resume.pdf — the site only cares about that filename.
+
+The .md sources and the site PDF carry no phone number (public repo). For a copy you
+send directly, set RESUME_PHONE and write it OUTSIDE the repo:
+    RESUME_PHONE="+91 ..." py resume/md2pdf.py resume/Sahidhullah_H_Resume_DotNet.md ~/Documents/Resume/x.pdf
 """
 import os, subprocess, sys, tempfile
 import markdown  # pip install markdown
@@ -31,8 +35,17 @@ hr { display: none; }
 em { color: #5f6b7a; }
 a { color: inherit; text-decoration: none; }
 """
+text = open(src, encoding="utf-8").read()
+phone = os.environ.get("RESUME_PHONE", "").strip()
+if phone:
+    if os.path.abspath(out).startswith(os.path.dirname(HERE)):
+        sys.exit("RESUME_PHONE set: write the PDF outside the public repo")
+    marker = "India | "
+    if marker not in text:
+        sys.exit("contact line marker %r not found in %s" % (marker, src))
+    text = text.replace(marker, "India | %s | " % phone, 1)
 html = "<!doctype html><meta charset=utf-8><style>%s</style>%s" % (
-    CSS, markdown.markdown(open(src, encoding="utf-8").read()))
+    CSS, markdown.markdown(text))
 with tempfile.NamedTemporaryFile("w", suffix=".html", delete=False, encoding="utf-8") as f:
     f.write(html); tmp = f.name
 subprocess.run([CHROME, "--headless=new", "--disable-gpu", "--no-pdf-header-footer",
